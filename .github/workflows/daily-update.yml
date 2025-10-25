@@ -1,0 +1,15 @@
+name: Daily Supabase Model Update
+
+on:
+  schedule:
+    - cron: '30 23 * * *'  # Runs daily at 5:00 AM IST
+
+jobs:
+  call-supabase-edge-function:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase Edge Function
+        run: |
+          curl -X POST "https://utxpckqokhrlgxiyonla.supabase.co/functions/v1/update-model" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "Content-Type: application/json"
